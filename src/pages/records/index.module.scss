@@ -137,6 +137,33 @@
   line-height: 1.5;
 }
 
+.deliveryInfo {
+  margin-top: $spacing-sm;
+  background-color: $color-warning-bg;
+  border-radius: $radius-sm;
+  padding: $spacing-sm;
+}
+
+.deliveryRow {
+  display: flex;
+  align-items: flex-start;
+  padding: 6rpx 0;
+}
+
+.deliveryLabel {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+  width: 120rpx;
+  flex-shrink: 0;
+}
+
+.deliveryValue {
+  font-size: $font-size-sm;
+  color: $color-text-primary;
+  flex: 1;
+  line-height: 1.5;
+}
+
 .empty {
   text-align: center;
   padding: 120rpx 0;

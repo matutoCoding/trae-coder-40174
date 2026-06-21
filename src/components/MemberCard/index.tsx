@@ -8,10 +8,11 @@ import { Member } from '@/types/member';
 
 interface MemberCardProps {
   member: Member;
+  followed?: boolean;
   onClick?: () => void;
 }
 
-const MemberCard: React.FC<MemberCardProps> = ({ member, onClick }) => {
+const MemberCard: React.FC<MemberCardProps> = ({ member, followed = false, onClick }) => {
   const handleClick = () => {
     if (onClick) {
       onClick();
@@ -24,13 +25,18 @@ const MemberCard: React.FC<MemberCardProps> = ({ member, onClick }) => {
 
   return (
     <View 
-      className={classnames(styles.card, styles[member.urgencyLevel])}
+      className={classnames(styles.card, styles[member.urgencyLevel], followed && styles.followed)}
       onClick={handleClick}
     >
       <View className={styles.header}>
         <View className={styles.left}>
           <Text className={styles.name}>{member.name}</Text>
           <Text className={styles.ageGroup}>{member.ageGroup}</Text>
+          {followed && (
+            <View className={styles.followedTag}>
+              <Text className={styles.followedText}>已跟进</Text>
+            </View>
+          )}
         </View>
         <StatusTag level={member.urgencyLevel} text={member.urgencyText} />
       </View>
@@ -48,7 +54,9 @@ const MemberCard: React.FC<MemberCardProps> = ({ member, onClick }) => {
           <Text className={styles.storeName}>{member.lastStore}</Text>
         </View>
         <View className={styles.arrow}>
-          <Text className={styles.arrowText}>去跟进 ›</Text>
+          <Text className={styles.arrowText}>
+            {followed ? '查看详情 ›' : '去跟进 ›'}
+          </Text>
         </View>
       </View>
     </View>

@@ -8,6 +8,7 @@
   box-shadow: $shadow-card;
   border-left: 6rpx solid transparent;
   transition: all $transition-base;
+  position: relative;
 
   &:active {
     opacity: 0.9;
@@ -25,18 +26,44 @@
   &.observation {
     border-left-color: $color-observation;
   }
+
+  &.followed {
+    opacity: 0.75;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 80rpx;
+      height: 80rpx;
+      background: linear-gradient(225deg, transparent 50%, $color-success-bg 50%);
+      border-top-right-radius: $radius-lg;
+    }
+
+    &::after {
+      content: '✓';
+      position: absolute;
+      top: 8rpx;
+      right: 12rpx;
+      color: $color-success;
+      font-size: 24rpx;
+      font-weight: bold;
+    }
+  }
 }
 
 .header {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
   margin-bottom: $spacing-md;
 }
 
 .left {
   display: flex;
-  align-items: baseline;
+  align-items: center;
+  flex-wrap: wrap;
   gap: $spacing-sm;
 }
 
@@ -49,6 +76,18 @@
 .ageGroup {
   font-size: $font-size-sm;
   color: $color-text-tertiary;
+}
+
+.followedTag {
+  background-color: $color-success-bg;
+  padding: 2rpx 12rpx;
+  border-radius: $radius-xs;
+}
+
+.followedText {
+  font-size: 20rpx;
+  color: $color-success;
+  font-weight: $font-weight-medium;
 }
 
 .medicines {

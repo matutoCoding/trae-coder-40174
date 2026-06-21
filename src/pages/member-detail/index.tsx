@@ -6,10 +6,12 @@ import styles from './index.module.scss';
 import StatusTag from '@/components/StatusTag';
 import { memberList, getResultText } from '@/data/members';
 import { CallResult } from '@/types/member';
+import { useFollowRecordsStore } from '@/store/followRecords';
 
 const MemberDetailPage: React.FC = () => {
   const router = useRouter();
   const memberId = router.params.id;
+  const addRecord = useFollowRecordsStore(state => state.addRecord);
 
   const member = useMemo(() => {
     return memberList.find(m => m.id === memberId) || memberList[0];
@@ -49,6 +51,12 @@ const MemberDetailPage: React.FC = () => {
       setTimeout(() => setRecording(false), 500);
       return;
     }
+
+    addRecord({
+      memberId: member.id,
+      memberName: member.name,
+      result
+    });
 
     setTimeout(() => {
       Taro.showToast({

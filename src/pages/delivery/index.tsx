@@ -4,6 +4,7 @@ import Taro, { useRouter } from '@tarojs/taro';
 import classnames from 'classnames';
 import styles from './index.module.scss';
 import { memberList } from '@/data/members';
+import { useFollowRecordsStore } from '@/store/followRecords';
 
 const timeOptions = [
   '今天下午',
@@ -15,6 +16,7 @@ const timeOptions = [
 const DeliveryPage: React.FC = () => {
   const router = useRouter();
   const memberId = router.params.memberId;
+  const addRecord = useFollowRecordsStore(state => state.addRecord);
 
   const member = useMemo(() => {
     return memberList.find(m => m.id === memberId) || memberList[0];
@@ -35,11 +37,23 @@ const DeliveryPage: React.FC = () => {
     if (!canSubmit || submitting) return;
 
     setSubmitting(true);
-    console.log('[Delivery] 提交配送信息', {
-      memberId: member.id,
-      address,
+
+    const deliveryInfo = {
+      address: address.trim(),
       receiveTime: selectedTime,
       needPharmacistReview: needPharmacist
+    };
+
+    console.log('[Delivery] 提交配送信息', {
+      memberId: member.id,
+      ...deliveryInfo
+    });
+
+    addRecord({
+      memberId: member.id,
+      memberName: member.name,
+      result: 'delivery',
+      deliveryInfo
     });
 
     setTimeout(() => {

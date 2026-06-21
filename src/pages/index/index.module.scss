@@ -86,6 +86,34 @@
   color: $color-text-secondary;
 }
 
+.followFilterBar {
+  display: flex;
+  gap: $spacing-sm;
+  padding: $spacing-md $page-padding 0;
+}
+
+.followFilterTab {
+  padding: 8rpx 24rpx;
+  border-radius: $radius-button;
+  background-color: $color-bg-card;
+  border: 2rpx solid $color-border;
+  transition: all $transition-base;
+
+  &.followActive {
+    background-color: $color-primary;
+    border-color: $color-primary;
+
+    .followFilterText {
+      color: $color-text-white;
+    }
+  }
+}
+
+.followFilterText {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
 .list {
   padding: $spacing-lg $page-padding;
 }

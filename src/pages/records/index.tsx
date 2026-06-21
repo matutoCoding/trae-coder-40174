@@ -1,28 +1,39 @@
 import React, { useState, useMemo } from 'react';
 import { View, Text, ScrollView } from '@tarojs/components';
+import Taro, { useDidShow } from '@tarojs/taro';
 import classnames from 'classnames';
 import styles from './index.module.scss';
-import { followRecords, getResultText } from '@/data/members';
 import { CallResult } from '@/types/member';
+import { useFollowRecordsStore } from '@/store/followRecords';
 
 type FilterType = 'all' | CallResult;
 
 const RecordsPage: React.FC = () => {
   const [activeFilter, setActiveFilter] = useState<FilterType>('all');
+  const records = useFollowRecordsStore(state => state.records);
+  const getTodayCount = useFollowRecordsStore(state => state.getTodayCount);
+  const getTotalCount = useFollowRecordsStore(state => state.getTotalCount);
+  const getAppointedRate = useFollowRecordsStore(state => state.getAppointedRate);
+  const initStore = useFollowRecordsStore(state => state.initStore);
+
+  useDidShow(() => {
+    initStore();
+  });
 
   const stats = useMemo(() => {
     return {
-      total: followRecords.length,
-      today: 3
+      total: getTotalCount(),
+      today: getTodayCount(),
+      rate: getAppointedRate()
     };
-  }, []);
+  }, [records]);
 
   const filteredRecords = useMemo(() => {
     if (activeFilter === 'all') {
-      return followRecords;
+      return records;
     }
-    return followRecords.filter(r => r.result === activeFilter);
-  }, [activeFilter]);
+    return records.filter(r => r.result === activeFilter);
+  }, [activeFilter, records]);
 
   const filters = [
     { key: 'all' as const, label: '全部' },
@@ -46,8 +57,8 @@ const RecordsPage: React.FC = () => {
             <Text className={styles.statLabel}>今日跟进</Text>
           </View>
           <View className={styles.statItem}>
-            <Text className={styles.statNumber}>60%</Text>
-            <Text className={styles.statLabel}>接通率</Text>
+            <Text className={styles.statNumber}>{stats.rate}%</Text>
+            <Text className={styles.statLabel}>成功率</Text>
           </View>
         </View>
 
@@ -85,12 +96,22 @@ const RecordsPage: React.FC = () => {
                 <Text className={styles.note}>{record.note}</Text>
               )}
               {record.deliveryInfo && (
-                <Text className={styles.note}>
-                  配送地址：{record.deliveryInfo.address}
-                  {'\n'}
-                  到货时间：{record.deliveryInfo.receiveTime}
-                  {record.deliveryInfo.needPharmacistReview && '\n药师复核：是'}
-                </Text>
+                <View className={styles.deliveryInfo}>
+                  <View className={styles.deliveryRow}>
+                    <Text className={styles.deliveryLabel}>配送地址</Text>
+                    <Text className={styles.deliveryValue}>{record.deliveryInfo.address}</Text>
+                  </View>
+                  <View className={styles.deliveryRow}>
+                    <Text className={styles.deliveryLabel}>到货时间</Text>
+                    <Text className={styles.deliveryValue}>{record.deliveryInfo.receiveTime}</Text>
+                  </View>
+                  <View className={styles.deliveryRow}>
+                    <Text className={styles.deliveryLabel}>药师复核</Text>
+                    <Text className={styles.deliveryValue}>
+                      {record.deliveryInfo.needPharmacistReview ? '是' : '否'}
+                    </Text>
+                  </View>
+                </View>
               )}
             </View>
           ))
