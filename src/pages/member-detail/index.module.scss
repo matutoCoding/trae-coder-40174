@@ -1,0 +1,268 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  background-color: $color-bg-page;
+  padding-bottom: 360rpx;
+}
+
+.header {
+  background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+  padding: 40rpx $page-padding 64rpx;
+  border-radius: 0 0 32rpx 32rpx;
+}
+
+.memberInfo {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.left {
+  flex: 1;
+}
+
+.name {
+  font-size: 44rpx;
+  font-weight: $font-weight-bold;
+  color: $color-text-white;
+  margin-bottom: 8rpx;
+}
+
+.ageGroup {
+  font-size: $font-size-md;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: $spacing-md;
+}
+
+.phone {
+  display: inline-flex;
+  align-items: center;
+  background-color: rgba(255, 255, 255, 0.2);
+  padding: 8rpx 20rpx;
+  border-radius: $radius-button;
+  font-size: $font-size-sm;
+  color: $color-text-white;
+}
+
+.right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: $spacing-sm;
+}
+
+.callBtn {
+  @include button-reset;
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: $radius-round;
+  background-color: rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all $transition-base;
+
+  &:active {
+    opacity: 0.9;
+    transform: scale(0.95);
+    background-color: rgba(255, 255, 255, 0.3);
+  }
+}
+
+.callIcon {
+  font-size: 48rpx;
+  color: $color-text-white;
+}
+
+.content {
+  padding: $spacing-lg $page-padding;
+  margin-top: -32rpx;
+}
+
+.card {
+  background-color: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  margin-bottom: $spacing-md;
+  box-shadow: $shadow-card;
+}
+
+.cardTitle {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-md;
+}
+
+.medicineList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-sm;
+}
+
+.medicineTag {
+  background-color: $color-primary-bg;
+  color: $color-primary;
+  padding: 8rpx 20rpx;
+  border-radius: $radius-sm;
+  font-size: $font-size-sm;
+}
+
+.infoRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: $spacing-sm 0;
+  border-bottom: 1rpx solid $color-divider;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.infoLabel {
+  font-size: $font-size-md;
+  color: $color-text-tertiary;
+}
+
+.infoValue {
+  font-size: $font-size-md;
+  color: $color-text-primary;
+  text-align: right;
+  max-width: 400rpx;
+}
+
+.scriptBox {
+  background-color: $color-primary-bg;
+  border-radius: $radius-md;
+  padding: $spacing-md;
+  position: relative;
+}
+
+.scriptText {
+  font-size: $font-size-md;
+  color: $color-text-primary;
+  line-height: 1.8;
+}
+
+.copyBtn {
+  @include button-reset;
+  position: absolute;
+  top: $spacing-sm;
+  right: $spacing-sm;
+  padding: 4rpx 12rpx;
+  background-color: $color-primary;
+  border-radius: $radius-xs;
+  font-size: $font-size-xs;
+  color: $color-text-white;
+}
+
+.precautionList {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+}
+
+.precautionItem {
+  display: flex;
+  align-items: flex-start;
+  gap: $spacing-sm;
+}
+
+.precautionDot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: $radius-round;
+  background-color: $color-warning;
+  margin-top: 10rpx;
+  flex-shrink: 0;
+}
+
+.precautionText {
+  font-size: $font-size-md;
+  color: $color-text-secondary;
+  line-height: 1.6;
+}
+
+.actionBar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: $color-bg-card;
+  padding: $spacing-md $page-padding;
+  padding-bottom: calc(env(safe-area-inset-bottom) + #{$spacing-md});
+  box-shadow: 0 -4rpx 16rpx rgba(0, 0, 0, 0.08);
+  z-index: 100;
+}
+
+.actionTitle {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-md;
+}
+
+.actionButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-sm;
+}
+
+.actionBtn {
+  @include button-reset;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: calc(33.333% - 16rpx);
+  height: 140rpx;
+  border-radius: $radius-md;
+  border: 2rpx solid $color-border;
+  background-color: $color-bg-card;
+  transition: all $transition-base;
+
+  &:active {
+    transform: scale(0.97);
+    opacity: 0.9;
+  }
+
+  &.primary {
+    background-color: $color-success;
+    border-color: $color-success;
+    .btnIcon { color: $color-text-white; }
+    .btnText { color: $color-text-white; }
+  }
+
+  &.warning {
+    background-color: $color-warning-bg;
+    border-color: $color-warning;
+    .btnIcon { color: $color-warning; }
+    .btnText { color: $color-warning; }
+  }
+
+  &.danger {
+    background-color: $color-error-bg;
+    border-color: $color-error;
+    .btnIcon { color: $color-error; }
+    .btnText { color: $color-error; }
+  }
+
+  &.secondary {
+    background-color: $color-bg-hover;
+    border-color: $color-border;
+    .btnIcon { color: $color-text-secondary; }
+    .btnText { color: $color-text-secondary; }
+  }
+}
+
+.btnIcon {
+  font-size: 36rpx;
+  margin-bottom: 8rpx;
+}
+
+.btnText {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+}

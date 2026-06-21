@@ -1,0 +1,51 @@
+@use '@/styles/variables.scss' as *;
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 8rpx 16rpx;
+  border-radius: $radius-xs;
+  font-size: $font-size-sm;
+
+  .dot {
+    width: 12rpx;
+    height: 12rpx;
+    border-radius: $radius-round;
+    margin-right: 8rpx;
+  }
+
+  .text {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+  }
+
+  &.urgent {
+    background-color: $color-urgent-bg;
+    .dot {
+      background-color: $color-urgent;
+    }
+    .text {
+      color: $color-urgent;
+    }
+  }
+
+  &.warning {
+    background-color: $color-warning-bg;
+    .dot {
+      background-color: $color-warning;
+    }
+    .text {
+      color: $color-warning;
+    }
+  }
+
+  &.observation {
+    background-color: $color-observation-bg;
+    .dot {
+      background-color: $color-observation;
+    }
+    .text {
+      color: $color-observation;
+    }
+  }
+}
